@@ -5,6 +5,13 @@ terraform {
       version = "~> 5.0"
     }
   }
+    backend "s3" {
+    bucket       = "alexbuildcloud-tfstate"
+    key          = "static-site/terraform.tfstate"
+    region       = "ap-southeast-2"
+    use_lockfile = true
+    encrypt      = true
+  }
 }
 
 provider "aws" {
@@ -27,4 +34,9 @@ module "cloudfront" {
   bucket_name                    = module.s3_static_site.bucket_name
   bucket_arn                     = module.s3_static_site.bucket_arn
   s3_bucket_regional_domain_name = module.s3_static_site.bucket_regional_domain_name
+}
+
+module "route53" {
+    source      = "./modules/route53"
+    domain_name = "alexanderpiriz.tech"
 }
