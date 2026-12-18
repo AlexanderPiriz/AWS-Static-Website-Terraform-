@@ -34,6 +34,8 @@ module "cloudfront" {
   bucket_name                    = module.s3_static_site.bucket_name
   bucket_arn                     = module.s3_static_site.bucket_arn
   s3_bucket_regional_domain_name = module.s3_static_site.bucket_regional_domain_name
+  domain_name                    = var.domain_name
+  certificate_arn                = module.acm.certificate_arn 
 }
 
 module "route53" {
